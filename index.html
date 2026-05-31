@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>予定カレンダー</title>
+    <meta name="description" content="予定を記入、保存、編集できるカレンダー画面">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="calendar-panel" aria-labelledby="calendar-title">
+        <header class="app-header">
+          <div>
+            <p class="eyebrow">Personal Planner</p>
+            <h1 id="calendar-title">予定カレンダー</h1>
+          </div>
+          <button class="today-button" type="button" id="today-button">今日へ</button>
+        </header>
+
+        <div class="calendar-toolbar" aria-label="月の切り替え">
+          <button class="icon-button" type="button" id="prev-month" aria-label="前の月">‹</button>
+          <p class="month-label" id="month-label" aria-live="polite"></p>
+          <button class="icon-button" type="button" id="next-month" aria-label="次の月">›</button>
+        </div>
+
+        <div class="weekdays" aria-hidden="true">
+          <span>日</span>
+          <span>月</span>
+          <span>火</span>
+          <span>水</span>
+          <span>木</span>
+          <span>金</span>
+          <span>土</span>
+        </div>
+
+        <div class="calendar-grid" id="calendar-grid" role="grid" aria-label="月間カレンダー"></div>
+      </section>
+
+      <aside class="schedule-panel" aria-labelledby="schedule-title">
+        <div class="selected-date">
+          <p>選択中の日付</p>
+          <h2 id="selected-date-label"></h2>
+        </div>
+
+        <form class="event-form" id="event-form">
+          <input type="hidden" id="event-id">
+          <p class="form-mode" id="form-mode">新しい予定を追加</p>
+          <label>
+            <span>予定名</span>
+            <input id="event-title" type="text" maxlength="60" placeholder="例: 打ち合わせ" required>
+          </label>
+          <div class="form-row">
+            <label>
+              <span>開始</span>
+              <input id="event-start" type="time" required>
+            </label>
+            <label>
+              <span>終了</span>
+              <input id="event-end" type="time">
+            </label>
+          </div>
+          <label>
+            <span>メモ</span>
+            <textarea id="event-note" rows="4" maxlength="240" placeholder="場所、持ち物、補足など"></textarea>
+          </label>
+          <div class="form-actions">
+            <button class="save-button" type="submit" id="save-button">保存</button>
+            <button class="ghost-button" type="button" id="reset-form">クリア</button>
+          </div>
+        </form>
+
+        <div class="event-list-head">
+          <h3 id="schedule-title">この日の予定</h3>
+          <span id="event-count">0件</span>
+        </div>
+        <div class="event-list" id="event-list" aria-live="polite"></div>
+      </aside>
+    </main>
+
+    <template id="event-template">
+      <article class="event-card">
+        <div>
+          <p class="event-time"></p>
+          <h4 class="event-title"></h4>
+          <p class="event-note"></p>
+        </div>
+        <div class="event-actions">
+          <button class="small-button edit-event" type="button">編集</button>
+          <button class="small-button delete-event" type="button">削除</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="game.js"></script>
+  </body>
+</html>
